@@ -249,6 +249,8 @@
 
         /* ==========================================
            MEYYEE CLOUD SEARCH
+           
+           BIGGER VERSION
         ========================================== */
 
         .search-box {
@@ -256,16 +258,17 @@
 
             width: 100%;
 
-            max-width: 620px;
-
             /*
-               FINAL DESKTOP CLOUD HEIGHT
-
-               Old: 125px
-               New: 165px
+               BIGGER WIDTH
             */
 
-            height: 165px;
+            max-width: 760px;
+
+            /*
+               BIGGER HEIGHT
+            */
+
+            height: 220px;
 
             margin-bottom: 25px;
 
@@ -296,6 +299,11 @@
 
             z-index: 1;
 
+            /*
+               Keep the original Meyyee cloud
+               and stretch it into the larger box.
+            */
+
             object-fit: fill;
         }
 
@@ -309,24 +317,22 @@
 
             z-index: 2;
 
-            left: 12%;
-
             /*
-               FINAL VERTICAL CENTER
+               220px cloud
 
-               Cloud height = 165px
-               Input height = 50px
-               Center = (165 - 50) / 2
-                      = 57.5px
+               Input = 60px
 
-               Using 57px.
+               Center:
+               (220 - 60) / 2 = 80px
             */
 
-            top: 57px;
+            left: 12%;
+
+            top: 80px;
 
             width: 76%;
 
-            height: 50px;
+            height: 60px;
 
             border: none;
 
@@ -336,13 +342,13 @@
 
             text-align: center;
 
-            font-size: 1.05rem;
+            font-size: 1.15rem;
 
             color: #1e293b;
 
             min-width: 0;
 
-            padding: 0 45px;
+            padding: 0 65px;
         }
 
 
@@ -369,13 +375,11 @@
 
             outline: none;
 
-            font-size: 1.25rem;
-
             cursor: pointer;
 
-            width: 40px;
+            width: 58px;
 
-            height: 40px;
+            height: 58px;
 
             display: inline-flex;
 
@@ -383,35 +387,40 @@
 
             justify-content: center;
 
-            transition: transform 0.2s;
+            transition:
+                transform 0.2s ease;
         }
 
+
+        /* ==========================================
+           BIG MIC
+        ========================================== */
 
         .mic-btn {
-            left: 10%;
+            left: 8%;
 
-            /*
-               Centered inside 165px cloud.
-            */
+            top: 81px;
 
-            top: 62px;
+            font-size: 1.65rem;
         }
 
 
+        /* ==========================================
+           BIG SEARCH ICON
+        ========================================== */
+
         .search-btn {
-            right: 10%;
+            right: 8%;
 
-            /*
-               Centered inside 165px cloud.
-            */
+            top: 81px;
 
-            top: 62px;
+            font-size: 1.65rem;
         }
 
 
         .mic-btn:hover,
         .search-btn:hover {
-            transform: scale(1.15);
+            transform: scale(1.18);
         }
 
 
@@ -429,11 +438,17 @@
 
 
         body.searched .search-input {
+            left: 12%;
+
             top: 25px;
+
+            width: 76%;
 
             height: 40px;
 
             font-size: 0.95rem;
+
+            padding: 0 45px;
         }
 
 
@@ -1115,22 +1130,19 @@
 
 
             /* ======================================
-               FINAL MOBILE CLOUD
+               BIGGER MOBILE CLOUD
             ====================================== */
 
             .search-box {
                 width: 100%;
 
-                max-width: 620px;
+                max-width: 700px;
 
                 /*
-                   FINAL MOBILE CLOUD HEIGHT
-
-                   Old: 105px
-                   New: 135px
+                   Bigger mobile cloud
                 */
 
-                height: 135px;
+                height: 170px;
 
                 margin-bottom: 20px;
             }
@@ -1145,50 +1157,71 @@
             }
 
 
+            /* ======================================
+               MOBILE SEARCH INPUT
+            ====================================== */
+
             .search-input {
+
                 /*
-                   Centered inside 135px cloud.
+                   170px cloud
+
+                   46px input
+
+                   Center:
+                   (170 - 46) / 2
+                   = 62px
                 */
 
-                top: 46px;
+                top: 62px;
 
                 left: 10%;
 
                 width: 80%;
 
-                height: 42px;
+                height: 46px;
 
                 font-size: 15px;
 
                 padding:
                     0
-                    35px;
+                    42px;
             }
 
+
+            /* ======================================
+               BIGGER MOBILE MIC
+            ====================================== */
 
             .mic-btn {
-                left: 8%;
 
-                top: 51px;
+                left: 7%;
 
-                width: 35px;
+                top: 58px;
 
-                height: 35px;
+                width: 48px;
 
-                font-size: 1rem;
+                height: 48px;
+
+                font-size: 1.4rem;
             }
 
 
+            /* ======================================
+               BIGGER MOBILE SEARCH
+            ====================================== */
+
             .search-btn {
-                right: 8%;
 
-                top: 51px;
+                right: 7%;
 
-                width: 35px;
+                top: 58px;
 
-                height: 35px;
+                width: 48px;
 
-                font-size: 1rem;
+                height: 48px;
+
+                font-size: 1.4rem;
             }
 
 
@@ -1441,7 +1474,7 @@
             ====================================== */
 
             .search-box {
-                height: 120px;
+                height: 150px;
             }
 
 
@@ -1450,29 +1483,41 @@
 
                 width: 84%;
 
-                top: 38px;
+                top: 54px;
 
-                height: 40px;
+                height: 42px;
 
                 font-size: 14px;
 
                 padding:
                     0
-                    30px;
+                    36px;
             }
 
 
             .mic-btn {
-                left: 6%;
+                left: 5%;
 
-                top: 43px;
+                top: 51px;
+
+                width: 44px;
+
+                height: 44px;
+
+                font-size: 1.25rem;
             }
 
 
             .search-btn {
-                right: 6%;
+                right: 5%;
 
-                top: 43px;
+                top: 51px;
+
+                width: 44px;
+
+                height: 44px;
+
+                font-size: 1.25rem;
             }
 
 
@@ -1621,13 +1666,6 @@
 
             <div class="search-box">
 
-
-                <!--
-                    ONLY ONE CLOUD IMAGE
-
-                    File:
-                    /meyyee-cloud.png
-                -->
 
                 <img
                     src="/meyyee-cloud.png"
@@ -1872,8 +1910,6 @@
             <div id="loggedOutSection">
 
 
-                <!-- GOOGLE -->
-
                 <button
                     class="account-option google-option"
                     id="googleLoginButton"
@@ -1883,8 +1919,6 @@
 
                 </button>
 
-
-                <!-- GUEST -->
 
                 <button
                     class="account-option guest-option"
@@ -2837,8 +2871,6 @@
 
                 resultContainer.innerHTML = `
 
-                    <!-- KURAL 1 -->
-
                     <div class="result-box">
 
                         <div class="board-title">
@@ -2873,8 +2905,6 @@
                     </div>
 
 
-                    <!-- KURAL 2 -->
-
                     <div class="result-box">
 
                         <div class="board-title">
@@ -2908,8 +2938,6 @@
 
                     </div>
 
-
-                    <!-- KURAL 3 -->
 
                     <div class="result-box">
 
