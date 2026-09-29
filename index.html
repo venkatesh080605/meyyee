@@ -16,6 +16,10 @@
 
     <style>
 
+        /* ==========================================
+           GLOBAL
+        ========================================== */
+
         * {
             margin: 0;
             padding: 0;
@@ -27,8 +31,14 @@
         html {
             width: 100%;
             min-height: 100%;
+
+            overflow-x: hidden;
         }
 
+
+        /* ==========================================
+           BODY
+        ========================================== */
 
         body {
             background-color: #ffffff;
@@ -42,13 +52,33 @@
             min-height: 100vh;
             width: 100%;
 
+            /*
+               IMPORTANT
+
+               Homepage:
+               No vertical scrollbar.
+
+               Search page:
+               Scroll enabled only when needed.
+            */
+
             overflow-x: hidden;
+            overflow-y: hidden;
 
             position: relative;
 
             padding: 40px 15px;
 
             transition: all 0.4s ease;
+        }
+
+
+        /* ==========================================
+           SEARCHED PAGE SCROLL
+        ========================================== */
+
+        body.searched {
+            overflow-y: auto;
         }
 
 
@@ -190,6 +220,10 @@
         }
 
 
+        /* ==========================================
+           MEYYEE TITLE
+        ========================================== */
+
         h1 {
             font-size: 3.8rem;
 
@@ -227,6 +261,10 @@
         }
 
 
+        /* ==========================================
+           SUBTITLE
+        ========================================== */
+
         .subtitle {
             font-size: 0.9rem;
 
@@ -249,8 +287,7 @@
 
         /* ==========================================
            MEYYEE CLOUD SEARCH
-           
-           BIGGER VERSION
+           FINAL DESKTOP VERSION
         ========================================== */
 
         .search-box {
@@ -259,18 +296,26 @@
             width: 100%;
 
             /*
-               BIGGER WIDTH
+               ORIGINAL:
+               620px
+
+               UPDATED:
+               760px
             */
 
             max-width: 760px;
 
             /*
-               BIGGER HEIGHT
+               FINAL VERTICAL SIZE
+
+               Bigger top-to-bottom
+               but still controlled
+               to avoid homepage scrolling.
             */
 
-            height: 220px;
+            height: 240px;
 
-            margin-bottom: 25px;
+            margin-bottom: 10px;
 
             transition: all 0.3s ease;
 
@@ -300,8 +345,9 @@
             z-index: 1;
 
             /*
-               Keep the original Meyyee cloud
-               and stretch it into the larger box.
+               Keep original PNG.
+               Stretch only through its
+               search-box dimensions.
             */
 
             object-fit: fill;
@@ -317,18 +363,19 @@
 
             z-index: 2;
 
+            left: 12%;
+
             /*
-               220px cloud
+               Cloud = 240px
 
                Input = 60px
 
                Center:
-               (220 - 60) / 2 = 80px
+               (240 - 60) / 2
+               = 90px
             */
 
-            left: 12%;
-
-            top: 80px;
+            top: 90px;
 
             width: 76%;
 
@@ -399,7 +446,7 @@
         .mic-btn {
             left: 8%;
 
-            top: 81px;
+            top: 91px;
 
             font-size: 1.65rem;
         }
@@ -412,7 +459,7 @@
         .search-btn {
             right: 8%;
 
-            top: 81px;
+            top: 91px;
 
             font-size: 1.65rem;
         }
@@ -1043,6 +1090,7 @@
 
         /* ==========================================
            MOBILE
+           YOUR MOBILE DESIGN PRESERVED
         ========================================== */
 
         @media (max-width: 600px) {
@@ -1056,6 +1104,15 @@
                     78px
                     10px
                     30px;
+
+                overflow-x: hidden;
+
+                overflow-y: hidden;
+            }
+
+
+            body.searched {
+                overflow-y: auto;
             }
 
 
@@ -1130,17 +1187,14 @@
 
 
             /* ======================================
-               BIGGER MOBILE CLOUD
+               MOBILE CLOUD
+               ORIGINAL MOBILE SIZE
             ====================================== */
 
             .search-box {
                 width: 100%;
 
                 max-width: 700px;
-
-                /*
-                   Bigger mobile cloud
-                */
 
                 height: 170px;
 
@@ -1163,16 +1217,6 @@
 
             .search-input {
 
-                /*
-                   170px cloud
-
-                   46px input
-
-                   Center:
-                   (170 - 46) / 2
-                   = 62px
-                */
-
                 top: 62px;
 
                 left: 10%;
@@ -1190,7 +1234,7 @@
 
 
             /* ======================================
-               BIGGER MOBILE MIC
+               MOBILE MIC
             ====================================== */
 
             .mic-btn {
@@ -1208,7 +1252,7 @@
 
 
             /* ======================================
-               BIGGER MOBILE SEARCH
+               MOBILE SEARCH
             ====================================== */
 
             .search-btn {
@@ -1437,6 +1481,13 @@
                 padding-left: 8px;
 
                 padding-right: 8px;
+
+                overflow-x: hidden;
+            }
+
+
+            body.searched {
+                overflow-y: auto;
             }
 
 
@@ -1666,6 +1717,8 @@
 
             <div class="search-box">
 
+
+                <!-- MEYYEE CLOUD -->
 
                 <img
                     src="/meyyee-cloud.png"
@@ -1910,6 +1963,8 @@
             <div id="loggedOutSection">
 
 
+                <!-- GOOGLE -->
+
                 <button
                     class="account-option google-option"
                     id="googleLoginButton"
@@ -1919,6 +1974,8 @@
 
                 </button>
 
+
+                <!-- GUEST -->
 
                 <button
                     class="account-option guest-option"
@@ -3187,7 +3244,7 @@
 
 
         /* ==========================================
-           OUTSIDE CLICK
+           OUTSIDE CLICK - WEBSITE MODAL
         ========================================== */
 
         document
@@ -3207,6 +3264,10 @@
                 }
             );
 
+
+        /* ==========================================
+           OUTSIDE CLICK - ACCOUNT MODAL
+        ========================================== */
 
         document
             .getElementById("accountModal")
