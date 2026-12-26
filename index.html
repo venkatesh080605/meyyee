@@ -3287,6 +3287,57 @@
             );
 
     </script>
+<div id="meyyeeResults" style="max-width:720px;margin:16px auto;padding:0 16px;"></div>
 
+<script>
+  let kuralsData = [];
+
+  fetch('/thirukkural.json')
+    .then(res => res.json())
+    .then(data => { kuralsData = data; })
+    .catch(() => console.log('thirukkural.json load aagala'));
+
+  const meyyeeInput =
+    document.querySelector('input[type="search"], input[type="text"], #searchInput, #searchBox');
+
+  if (meyyeeInput) {
+    meyyeeInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const out = document.getElementById('meyyeeResults');
+      if (!q) { out.innerHTML = ''; return; }
+
+      const matches = kuralsData.filter(k =>
+        q === 'thirukkural' ||
+        q === 'திருக்குறள்' ||
+        String(k.number) === q ||
+        (k.adhigaaram && k.adhigaaram.toLowerCase().includes(q)) ||
+        (k.line1 && k.line1.toLowerCase().includes(q)) ||
+        (k.meaning && k.meaning.toLowerCase().includes(q))
+      );
+
+      const grouped = {};
+      matches.forEach(k => {
+        const key = `${k.adhigaaram_no || ''}. ${k.adhigaaram}`;
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(k);
+      });
+
+      out.innerHTML = Object.entries(grouped).map(([adhigaaram, list]) => `
+        <details open style="margin:12px 0;padding:12px;border:1px solid #dadce0;border-radius:10px;background:#fff;">
+          <summary style="font-weight:700;font-size:17px;cursor:pointer;color:#1a73e8;">
+            அதிகாரம் ${adhigaaram} (${list.length})
+          </summary>
+          ${list.map(k => `
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+              <small style="color:#5f6368;">குறள் ${k.number} • ${k.paal}</small>
+              <p style="margin:4px 0;font-weight:600;">${k.line1}<br>${k.line2}</p>
+              <p style="margin:4px 0;color:#202124;"><strong>தெளிவுரை:</strong> ${k.meaning}</p>
+            </div>
+          `).join('')}
+        </details>
+      `).join('');
+    });
+  }
+</script>
 </body>
 </html>
