@@ -177,49 +177,48 @@
         }
 
         /* ==========================================
-           MEYYEE RUNNING SEARCH BAR
+           MEYYEE SCALLOPED CLOUD SEARCH BAR
         ========================================== */
         .search-box {
             position: relative;
-            width: 92%;
-            max-width: 460px;
-            height: 68px;
+            width: 94%;
+            max-width: 560px;
+            height: 82px;
             margin: 0 auto 18px;
-            padding: 4px;
-            border-radius: 999px;
-            background: linear-gradient(
-                90deg,
-                #ff0000,
-                #ff7f00,
-                #ffcc00,
-                #00a859,
-                #0066ff,
-                #4b0082,
-                #ee82ee,
-                #ff0000
-            );
-            background-size: 300% 100%;
-            animation: meyyeeBorderRun 4s linear infinite;
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.14);
-            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
         }
 
-        @keyframes meyyeeBorderRun {
-            0%   { background-position: 0% 50%; }
-            100% { background-position: 300% 50%; }
+        .cloud-border-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: visible;
+        }
+
+        .cloud-wave-path {
+            fill: #ffffff;
+            stroke: url(#meyyeeRainbowGrad);
+            stroke-width: 3.2;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 6px 16px rgba(15, 23, 42, 0.08));
         }
 
         .search-inner {
-            width: 100%;
-            height: 100%;
-            background: #ffffff;
-            border-radius: 999px;
+            position: relative;
+            z-index: 2;
+            width: 88%;
+            height: 52px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 12px;
             gap: 8px;
+            padding: 0 8px;
         }
 
         .search-input {
@@ -229,10 +228,9 @@
             outline: none;
             background: transparent;
             text-align: center;
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             color: #1e293b;
             min-width: 0;
-            padding: 0 6px;
         }
 
         .search-input::placeholder {
@@ -246,8 +244,8 @@
             border: none;
             outline: none;
             cursor: pointer;
-            width: 46px;
-            height: 46px;
+            width: 40px;
+            height: 40px;
             flex-shrink: 0;
             display: inline-flex;
             align-items: center;
@@ -260,15 +258,20 @@
         .mic-btn:hover,
         .search-btn:hover {
             transform: scale(1.12);
-            background: #f1f5f9;
+            background: rgba(241, 245, 249, 0.8);
         }
 
         body.searched .search-box {
             flex: 1;
             width: auto;
-            max-width: 440px;
-            height: 54px;
+            max-width: 480px;
+            height: 64px;
             margin: 0;
+        }
+
+        body.searched .search-inner {
+            width: 90%;
+            height: 44px;
         }
 
         body.searched .search-input {
@@ -277,8 +280,8 @@
 
         body.searched .mic-btn,
         body.searched .search-btn {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
         }
 
         /* ==========================================
@@ -683,10 +686,15 @@
             }
 
             .search-box {
-                width: 94%;
-                max-width: 420px;
-                height: 62px;
+                width: 96%;
+                max-width: 460px;
+                height: 74px;
                 margin-bottom: 20px;
+            }
+
+            .search-inner {
+                width: 90%;
+                height: 48px;
             }
 
             .search-input {
@@ -695,8 +703,8 @@
 
             .mic-btn,
             .search-btn {
-                width: 42px;
-                height: 42px;
+                width: 38px;
+                height: 38px;
             }
 
             .video-container {
@@ -792,8 +800,13 @@
                 flex: 1;
                 width: auto;
                 max-width: none;
-                height: 52px;
+                height: 58px;
                 margin-bottom: 0;
+            }
+
+            body.searched .search-inner {
+                width: 92%;
+                height: 40px;
             }
 
             body.searched .search-input {
@@ -842,7 +855,7 @@
             }
 
             .search-box {
-                height: 58px;
+                height: 68px;
             }
 
             .search-input {
@@ -859,7 +872,7 @@
             }
 
             body.searched .search-box {
-                height: 50px;
+                height: 54px;
             }
 
             body.searched .search-input {
@@ -896,8 +909,46 @@
                 <div class="subtitle">Universal Truth Engine</div>
             </div>
 
-            <!-- MEYYEE SEARCH BOX -->
+            <!-- MEYYEE SCALLOPED CLOUD SEARCH BOX -->
             <div class="search-box">
+                <svg class="cloud-border-svg" viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="meyyeeRainbowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#e11d48">
+                                <animate attributeName="stop-color" values="#e11d48;#ea580c;#4f46e5;#d946ef;#e11d48" dur="5s" repeatCount="indefinite" />
+                            </stop>
+                            <stop offset="28%" stop-color="#ea580c">
+                                <animate attributeName="stop-color" values="#ea580c;#4f46e5;#d946ef;#e11d48;#ea580c" dur="5s" repeatCount="indefinite" />
+                            </stop>
+                            <stop offset="55%" stop-color="#2563eb">
+                                <animate attributeName="stop-color" values="#2563eb;#9333ea;#e11d48;#ea580c;#2563eb" dur="5s" repeatCount="indefinite" />
+                            </stop>
+                            <stop offset="82%" stop-color="#7e22ce">
+                                <animate attributeName="stop-color" values="#7e22ce;#e11d48;#ea580c;#2563eb;#7e22ce" dur="5s" repeatCount="indefinite" />
+                            </stop>
+                            <stop offset="100%" stop-color="#db2777">
+                                <animate attributeName="stop-color" values="#db2777;#ea580c;#2563eb;#7e22ce;#db2777" dur="5s" repeatCount="indefinite" />
+                            </stop>
+                        </linearGradient>
+                    </defs>
+
+                    <path class="cloud-wave-path" d="
+                        M 48 48
+                        C 48 24, 92 14, 128 28
+                        C 155 39, 178 39, 205 26
+                        C 242 8, 308 8, 345 26
+                        C 372 39, 395 39, 422 28
+                        C 458 14, 502 18, 526 32
+                        C 545 24, 578 30, 582 48
+                        C 586 66, 558 76, 536 70
+                        C 508 84, 462 86, 426 70
+                        C 398 58, 372 58, 344 72
+                        C 306 90, 244 90, 206 72
+                        C 178 58, 152 58, 124 70
+                        C 88 84, 48 72, 48 48 Z
+                    " />
+                </svg>
+
                 <div class="search-inner">
                     <button type="button" class="mic-btn" onclick="startVoiceSearch()" title="Voice Search" aria-label="Voice Search">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
