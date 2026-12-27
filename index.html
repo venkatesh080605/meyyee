@@ -1,25 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meyyee - Universal Truth Engine</title>
-
     <link rel="manifest" href="/manifest.json">
 
-
     <style>
-
         /* ==========================================
            GLOBAL
         ========================================== */
-
         * {
             margin: 0;
             padding: 0;
@@ -27,212 +17,128 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-
         html {
             width: 100%;
             min-height: 100%;
-
             overflow-x: hidden;
         }
-
 
         /* ==========================================
            BODY
         ========================================== */
-
         body {
             background-color: #ffffff;
             color: #111827;
-
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-
             min-height: 100vh;
             width: 100%;
-
-            /*
-               IMPORTANT
-
-               Homepage:
-               No vertical scrollbar.
-
-               Search page:
-               Scroll enabled only when needed.
-            */
-
             overflow-x: hidden;
             overflow-y: hidden;
-
             position: relative;
-
             padding: 40px 15px;
-
             transition: all 0.4s ease;
         }
-
-
-        /* ==========================================
-           SEARCHED PAGE SCROLL
-        ========================================== */
 
         body.searched {
             overflow-y: auto;
         }
 
-
         /* ==========================================
            TOP NAVIGATION
         ========================================== */
-
         .top-nav {
             position: absolute;
-
             top: 15px;
             right: 25px;
-
             display: flex;
             flex-direction: column;
-
             gap: 8px;
-
             align-items: stretch;
-
             z-index: 100;
         }
 
-
         .nav-btn {
             background: #f1f5f9;
-
             border: 1px solid #cbd5e1;
-
             padding: 8px 16px;
-
             border-radius: 20px;
-
             cursor: pointer;
-
             font-weight: 600;
-
             color: #334155;
-
             transition: all 0.2s;
-
             white-space: nowrap;
         }
-
 
         .nav-btn:hover {
             background: #e2e8f0;
-
             border-color: #94a3b8;
         }
 
-
         .account-btn {
             background: #2563eb;
-
             color: white;
-
             border: none;
-
             padding: 9px 16px;
-
             border-radius: 20px;
-
             cursor: pointer;
-
             font-weight: 600;
-
             white-space: nowrap;
         }
-
 
         .account-btn:hover {
             background: #1d4ed8;
         }
 
-
         /* ==========================================
            MAIN CONTAINER
         ========================================== */
-
         .container {
             display: flex;
-
             flex-direction: column;
-
             align-items: center;
-
             justify-content: flex-start;
-
             text-align: center;
-
             width: 100%;
-
             max-width: 800px;
-
             transition: all 0.4s ease;
-
             margin-top: 20px;
         }
-
 
         /* ==========================================
            SEARCH SECTION
         ========================================== */
-
         .search-section {
             display: flex;
-
             flex-direction: column;
-
             align-items: center;
-
             width: 100%;
-
             transition: all 0.4s ease;
-
             margin-top: 5vh;
         }
 
-
         body.searched .search-section {
             margin-top: 0;
-
             flex-direction: row;
-
             justify-content: flex-start;
-
             align-items: center;
-
             gap: 20px;
-
             border-bottom: 1px solid #e2e8f0;
-
             padding-bottom: 20px;
-
             width: 100%;
-
             max-width: 900px;
         }
-
 
         /* ==========================================
            MEYYEE TITLE
         ========================================== */
-
         h1 {
             font-size: 3.8rem;
-
             letter-spacing: 6px;
-
             font-weight: 900;
-
             margin-bottom: 5px;
-
             background: linear-gradient(
                 90deg,
                 #ff0000,
@@ -243,469 +149,249 @@
                 #4b0082,
                 #ee82ee
             );
-
             -webkit-background-clip: text;
-
             -webkit-text-fill-color: transparent;
-
             transition: font-size 0.4s ease;
         }
 
-
         body.searched h1 {
             font-size: 2rem;
-
             letter-spacing: 3px;
-
             margin-bottom: 0;
         }
-
 
         /* ==========================================
            SUBTITLE
         ========================================== */
-
         .subtitle {
             font-size: 0.9rem;
-
             letter-spacing: 2px;
-
             color: #64748b;
-
             margin-bottom: 35px;
-
             text-transform: uppercase;
-
             transition: opacity 0.3s;
         }
-
 
         body.searched .subtitle {
             display: none;
         }
 
-
         /* ==========================================
-           MEYYEE CLOUD SEARCH
-           FINAL DESKTOP VERSION
+           MEYYEE RUNNING SEARCH BAR
         ========================================== */
-
         .search-box {
             position: relative;
-
-            width: 100%;
-
-            /*
-               ORIGINAL:
-               620px
-
-               UPDATED:
-               760px
-            */
-
-            max-width: 760px;
-
-            /*
-               FINAL VERTICAL SIZE
-
-               Bigger top-to-bottom
-               but still controlled
-               to avoid homepage scrolling.
-            */
-
-            height: 240px;
-
-            margin-bottom: 10px;
-
+            width: 92%;
+            max-width: 460px;
+            height: 68px;
+            margin: 0 auto 18px;
+            padding: 4px;
+            border-radius: 999px;
+            background: linear-gradient(
+                90deg,
+                #ff0000,
+                #ff7f00,
+                #ffcc00,
+                #00a859,
+                #0066ff,
+                #4b0082,
+                #ee82ee,
+                #ff0000
+            );
+            background-size: 300% 100%;
+            animation: meyyeeBorderRun 4s linear infinite;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.14);
             transition: all 0.3s ease;
-
             flex-shrink: 0;
         }
 
-
-        /* ==========================================
-           CLOUD IMAGE
-        ========================================== */
-
-        .cloud-outline {
-            position: absolute;
-
-            left: 0;
-
-            top: 0;
-
-            width: 100%;
-
-            height: 100%;
-
-            display: block;
-
-            pointer-events: none;
-
-            z-index: 1;
-
-            /*
-               Keep original PNG.
-               Stretch only through its
-               search-box dimensions.
-            */
-
-            object-fit: fill;
+        @keyframes meyyeeBorderRun {
+            0%   { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
         }
 
-
-        /* ==========================================
-           SEARCH INPUT
-        ========================================== */
+        .search-inner {
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            gap: 8px;
+        }
 
         .search-input {
-            position: absolute;
-
-            z-index: 2;
-
-            left: 12%;
-
-            /*
-               Cloud = 240px
-
-               Input = 60px
-
-               Center:
-               (240 - 60) / 2
-               = 90px
-            */
-
-            top: 90px;
-
-            width: 76%;
-
-            height: 60px;
-
+            flex: 1;
+            height: 100%;
             border: none;
-
             outline: none;
-
             background: transparent;
-
             text-align: center;
-
-            font-size: 1.15rem;
-
+            font-size: 1.08rem;
             color: #1e293b;
-
             min-width: 0;
-
-            padding: 0 65px;
+            padding: 0 6px;
         }
-
 
         .search-input::placeholder {
             color: #64748b;
-
             opacity: 1;
         }
 
-
-        /* ==========================================
-           SEARCH BUTTONS
-        ========================================== */
-
         .mic-btn,
         .search-btn {
-            position: absolute;
-
-            z-index: 3;
-
             background: transparent;
-
             border: none;
-
             outline: none;
-
             cursor: pointer;
-
-            width: 58px;
-
-            height: 58px;
-
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
             display: inline-flex;
-
             align-items: center;
-
             justify-content: center;
-
-            transition:
-                transform 0.2s ease;
+            color: #1e293b;
+            border-radius: 999px;
+            transition: transform 0.2s ease, background 0.2s ease;
         }
-
-
-        /* ==========================================
-           BIG MIC
-        ========================================== */
-
-        .mic-btn {
-            left: 8%;
-
-            top: 91px;
-
-            font-size: 1.65rem;
-        }
-
-
-        /* ==========================================
-           BIG SEARCH ICON
-        ========================================== */
-
-        .search-btn {
-            right: 8%;
-
-            top: 91px;
-
-            font-size: 1.65rem;
-        }
-
 
         .mic-btn:hover,
         .search-btn:hover {
-            transform: scale(1.18);
+            transform: scale(1.12);
+            background: #f1f5f9;
         }
-
-
-        /* ==========================================
-           SEARCHED DESKTOP
-        ========================================== */
 
         body.searched .search-box {
-            max-width: 500px;
-
-            height: 100px;
-
-            margin-bottom: 0;
+            flex: 1;
+            width: auto;
+            max-width: 440px;
+            height: 54px;
+            margin: 0;
         }
-
 
         body.searched .search-input {
-            left: 12%;
-
-            top: 25px;
-
-            width: 76%;
-
-            height: 40px;
-
-            font-size: 0.95rem;
-
-            padding: 0 45px;
+            font-size: 0.96rem;
         }
-
 
         body.searched .mic-btn,
         body.searched .search-btn {
-            top: 30px;
-
-            width: 35px;
-
-            height: 35px;
-
-            font-size: 1rem;
+            width: 38px;
+            height: 38px;
         }
-
 
         /* ==========================================
            WELCOME
         ========================================== */
-
         #welcomeSection {
             display: flex;
-
             flex-direction: column;
-
             align-items: center;
-
             transition: all 0.3s ease;
-
             width: 100%;
         }
-
 
         .video-container {
             width: 150px;
-
             height: 150px;
-
             display: flex;
-
             align-items: center;
-
             justify-content: center;
-
             margin-bottom: 5px;
-
             background: transparent;
         }
-
 
         .video-container video {
             width: 100%;
-
             height: 100%;
-
             object-fit: cover;
-
             border-radius: 15px;
-
             background: transparent;
         }
 
-
         .welcome-text {
             font-size: 1.3rem;
-
             font-weight: bold;
-
             color: #0f172a;
-
             letter-spacing: 2px;
-
             margin-top: 5px;
-
             margin-bottom: 20px;
         }
-
 
         /* ==========================================
            INTRO ANIMATION
         ========================================== */
-
         #intro-animation {
             position: fixed;
-
             top: 0;
-
             left: 0;
-
             width: 100%;
-
             height: 100%;
-
             background-color: #ffffff;
-
             display: flex;
-
             justify-content: center;
-
             align-items: center;
-
             z-index: 9999;
-
             overflow: hidden;
-
             transition: opacity 0.5s ease;
         }
 
-
         .anim-wrapper {
             position: relative;
-
             width: 300px;
-
             height: 350px;
-
             display: flex;
-
             flex-direction: column;
-
             align-items: center;
-
             justify-content: center;
         }
 
-
         .piece {
             position: absolute;
-
             width: 150px;
-
             height: 150px;
-
-            background-image:
-                url('/launchericon-512x512.png');
-
+            background-image: url('/launchericon-512x512.png');
             background-size: 300px 300px;
-
             background-repeat: no-repeat;
-
             opacity: 0;
-
-            transition:
-                transform 3s cubic-bezier(0.1, 0.9, 0.2, 1),
-                opacity 1s ease;
+            transition: transform 3s cubic-bezier(0.1, 0.9, 0.2, 1), opacity 1s ease;
         }
-
 
         .piece-tl {
             top: 0;
-
             left: 0;
-
             background-position: 0 0;
-
-            transform:
-                translate(-60vw, -60vh)
-                rotate(-45deg);
+            transform: translate(-60vw, -60vh) rotate(-45deg);
         }
-
 
         .piece-tr {
             top: 0;
-
             right: 0;
-
             background-position: -150px 0;
-
-            transform:
-                translate(60vw, -60vh)
-                rotate(45deg);
+            transform: translate(60vw, -60vh) rotate(45deg);
         }
-
 
         .piece-bl {
             bottom: 50px;
-
             left: 0;
-
             background-position: 0 -150px;
-
-            transform:
-                translate(-60vw, 60vh)
-                rotate(45deg);
+            transform: translate(-60vw, 60vh) rotate(45deg);
         }
-
 
         .piece-br {
             bottom: 50px;
-
             right: 0;
-
             background-position: -150px -150px;
-
-            transform:
-                translate(60vw, 60vh)
-                rotate(-45deg);
+            transform: translate(60vw, 60vh) rotate(-45deg);
         }
-
 
         .anim-title {
             position: absolute;
-
             bottom: -5px;
-
             font-size: 40px;
-
             font-weight: 900;
-
             letter-spacing: 6px;
-
             background: linear-gradient(
                 90deg,
                 #ff0000,
@@ -716,654 +402,362 @@
                 #4b0082,
                 #ee82ee
             );
-
             -webkit-background-clip: text;
-
             -webkit-text-fill-color: transparent;
-
             opacity: 0;
-
             transform: translateY(20px);
-
-            transition:
-                opacity 0.8s ease 2.2s,
-                transform 0.8s ease 2.2s;
+            transition: opacity 0.8s ease 2.2s, transform 0.8s ease 2.2s;
         }
-
 
         #intro-animation.animate .piece {
-            transform:
-                translate(0, 0)
-                rotate(0deg);
-
+            transform: translate(0, 0) rotate(0deg);
             opacity: 1;
         }
-
 
         #intro-animation.animate .anim-title {
             opacity: 1;
-
             transform: translateY(0);
         }
-
 
         /* ==========================================
            MODAL
         ========================================== */
-
         .modal-overlay {
             display: none;
-
             position: fixed;
-
             top: 0;
-
             left: 0;
-
             width: 100%;
-
             height: 100%;
-
             background: rgba(0, 0, 0, 0.5);
-
             justify-content: center;
-
             align-items: center;
-
             z-index: 1000;
-
             padding: 15px;
         }
 
-
         .modal-content {
             background: #ffffff;
-
             padding: 30px;
-
             border-radius: 12px;
-
             width: 90%;
-
             max-width: 500px;
-
             text-align: left;
-
-            box-shadow:
-                0 15px 35px rgba(0,0,0,0.2);
-
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
             max-height: 90vh;
-
             overflow-y: auto;
         }
 
-
         .modal-content h3 {
             margin-bottom: 20px;
-
             color: #1e293b;
         }
-
 
         .form-group {
             margin-bottom: 15px;
         }
 
-
         .form-group label {
             display: block;
-
             font-size: 0.9rem;
-
             font-weight: 600;
-
             color: #475569;
-
             margin-bottom: 5px;
         }
-
 
         .form-group input,
         .form-group textarea,
         .form-group select {
             width: 100%;
-
             padding: 10px;
-
             border: 1px solid #cbd5e1;
-
             border-radius: 6px;
-
             font-size: 1rem;
-
             outline: none;
         }
 
-
         .form-group textarea {
             resize: vertical;
-
             height: 100px;
         }
 
-
         .modal-actions {
             display: flex;
-
             justify-content: flex-end;
-
             gap: 10px;
-
             margin-top: 20px;
-
             flex-wrap: wrap;
         }
 
-
         .btn-primary {
             background: #2563eb;
-
             color: white;
-
             border: none;
-
             padding: 10px 20px;
-
             border-radius: 6px;
-
             cursor: pointer;
-
             font-weight: 600;
         }
-
 
         .btn-primary:hover {
             background: #1d4ed8;
         }
 
-
         .btn-secondary {
             background: #e2e8f0;
-
             color: #334155;
-
             border: none;
-
             padding: 10px 20px;
-
             border-radius: 6px;
-
             cursor: pointer;
-
             font-weight: 600;
         }
-
 
         /* ==========================================
            ACCOUNT
         ========================================== */
-
         .account-option {
             width: 100%;
-
             height: 48px;
-
             border-radius: 8px;
-
             cursor: pointer;
-
             font-size: 15px;
-
             font-weight: 600;
-
             margin-bottom: 12px;
-
             transition: 0.2s;
         }
 
-
         .google-option {
             background: #ffffff;
-
             color: #1e293b;
-
             border: 1px solid #cbd5e1;
         }
-
 
         .google-option:hover {
             background: #f8fafc;
         }
 
-
         .guest-option {
             background: #2563eb;
-
             color: #ffffff;
-
             border: 1px solid #2563eb;
         }
-
 
         .guest-option:hover {
             background: #1d4ed8;
         }
 
-
         .account-note {
             text-align: center;
-
             color: #94a3b8;
-
             font-size: 0.78rem;
-
             line-height: 1.5;
-
             margin-top: 8px;
         }
 
-
         .user-info {
             background: #eff6ff;
-
             padding: 15px;
-
             border-radius: 8px;
-
             margin-bottom: 15px;
-
             color: #1e40af;
-
             word-break: break-word;
-
             line-height: 1.6;
         }
-
 
         /* ==========================================
            RESULTS
         ========================================== */
-
         #resultContainer {
             width: 100%;
-
             max-width: 680px;
-
             display: flex;
-
             flex-direction: column;
-
             gap: 20px;
-
             margin-top: 25px;
         }
 
-
         .result-box {
             width: 100%;
-
-            background: linear-gradient(
-                135deg,
-                #f4e8c1 0%,
-                #e6d39e 100%
-            );
-
+            background: linear-gradient(135deg, #f4e8c1 0%, #e6d39e 100%);
             border: 2px solid #8b5a2b;
-
             border-radius: 8px;
-
             padding: 25px;
-
             font-size: 1.05rem;
-
             color: #2c1d0c;
-
             text-align: left;
-
-            box-shadow:
-                0 8px 25px
-                rgba(139, 90, 43, 0.25);
+            box-shadow: 0 8px 25px rgba(139, 90, 43, 0.25);
         }
-
 
         .board-title {
             text-align: center;
-
             color: #78350f;
-
             font-size: 1.25rem;
-
             font-weight: bold;
-
             margin-bottom: 12px;
-
             border-bottom: 1px dashed #8b5a2b;
-
             padding-bottom: 8px;
         }
 
-
         .kural-lines {
             font-weight: bold;
-
             color: #451a03;
-
             font-size: 1.15rem;
-
             line-height: 1.6;
-
             text-align: center;
-
             margin-bottom: 15px;
         }
 
-
         .meaning-box {
             color: #2c1d0c;
-
             line-height: 1.7;
-
             background: rgba(255, 255, 255, 0.4);
-
             padding: 12px;
-
             border-radius: 6px;
         }
 
-
         .user-website-card {
             width: 100%;
-
             border-radius: 12px;
-
             padding: 30px;
-
-            box-shadow:
-                0 10px 30px
-                rgba(0,0,0,0.1);
-
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             text-align: center;
-
             margin-top: 15px;
         }
 
-
         /* ==========================================
            MOBILE
-           YOUR MOBILE DESIGN PRESERVED
         ========================================== */
-
         @media (max-width: 600px) {
-
             body {
                 width: 100%;
-
                 min-height: 100vh;
-
-                padding:
-                    78px
-                    10px
-                    30px;
-
+                padding: 78px 10px 30px;
                 overflow-x: hidden;
-
                 overflow-y: hidden;
             }
-
 
             body.searched {
                 overflow-y: auto;
             }
 
-
             .top-nav {
                 top: 10px;
-
                 right: 10px;
-
                 gap: 5px;
             }
 
-
             .nav-btn,
             .account-btn {
-                padding:
-                    7px
-                    11px;
-
+                padding: 7px 11px;
                 font-size: 0.75rem;
-
                 white-space: nowrap;
             }
-
 
             .container {
                 width: 100%;
-
                 max-width: 800px;
-
                 margin-top: 0;
             }
 
-
             .search-section {
                 width: 100%;
-
                 margin-top: 7vh;
-
                 display: flex;
-
                 flex-direction: column;
-
                 align-items: center;
             }
 
-
             h1 {
-                font-size:
-                    clamp(
-                        2.5rem,
-                        13vw,
-                        3.8rem
-                    );
-
+                font-size: clamp(2.5rem, 13vw, 3.8rem);
                 letter-spacing: 4px;
-
                 line-height: 1.1;
-
                 margin-bottom: 6px;
-
                 white-space: nowrap;
             }
 
-
             .subtitle {
                 font-size: 0.70rem;
-
                 letter-spacing: 1.5px;
-
                 margin-bottom: 20px;
             }
-
-
-            /* ======================================
-               MOBILE CLOUD
-               ORIGINAL MOBILE SIZE
-            ====================================== */
 
             .search-box {
-                width: 100%;
-
-                max-width: 700px;
-
-                height: 170px;
-
+                width: 94%;
+                max-width: 420px;
+                height: 62px;
                 margin-bottom: 20px;
             }
 
-
-            .cloud-outline {
-                width: 100%;
-
-                height: 100%;
-
-                object-fit: fill;
-            }
-
-
-            /* ======================================
-               MOBILE SEARCH INPUT
-            ====================================== */
-
             .search-input {
-
-                top: 62px;
-
-                left: 10%;
-
-                width: 80%;
-
-                height: 46px;
-
                 font-size: 15px;
-
-                padding:
-                    0
-                    42px;
             }
 
-
-            /* ======================================
-               MOBILE MIC
-            ====================================== */
-
-            .mic-btn {
-
-                left: 7%;
-
-                top: 58px;
-
-                width: 48px;
-
-                height: 48px;
-
-                font-size: 1.4rem;
-            }
-
-
-            /* ======================================
-               MOBILE SEARCH
-            ====================================== */
-
+            .mic-btn,
             .search-btn {
-
-                right: 7%;
-
-                top: 58px;
-
-                width: 48px;
-
-                height: 48px;
-
-                font-size: 1.4rem;
+                width: 42px;
+                height: 42px;
             }
-
 
             .video-container {
                 width: 130px;
-
                 height: 130px;
-
                 max-width: 40vw;
-
                 max-height: 40vw;
             }
 
-
             .welcome-text {
                 font-size: 1.05rem;
-
                 letter-spacing: 1.5px;
-
                 margin-bottom: 15px;
             }
 
-
             #resultContainer {
                 width: 100%;
-
                 max-width: 680px;
-
                 margin-top: 18px;
-
                 gap: 15px;
             }
 
-
             .result-box {
                 width: 100%;
-
-                padding:
-                    18px
-                    14px;
-
+                padding: 18px 14px;
                 font-size: 0.95rem;
-
                 overflow-wrap: break-word;
             }
-
 
             .board-title {
                 font-size: 1.05rem;
-
                 line-height: 1.4;
             }
 
-
             .kural-lines {
                 font-size: 1rem;
-
                 line-height: 1.7;
             }
 
-
             .meaning-box {
                 font-size: 0.92rem;
-
                 line-height: 1.65;
-
                 padding: 10px;
             }
 
-
             .user-website-card {
                 width: 100%;
-
-                padding:
-                    20px
-                    14px;
-
+                padding: 20px 14px;
                 overflow-wrap: break-word;
             }
-
 
             .modal-overlay {
                 padding: 12px;
             }
 
-
             .modal-content {
                 width: 100%;
-
                 max-width: 500px;
-
                 max-height: 90vh;
-
-                padding:
-                    22px
-                    16px;
+                padding: 22px 16px;
             }
-
 
             .form-group input,
             .form-group textarea,
@@ -1371,1811 +765,543 @@
                 font-size: 16px;
             }
 
-
-            /* ======================================
-               SEARCHED MOBILE
-            ====================================== */
-
             body.searched .search-section {
                 width: 100%;
-
                 max-width: 900px;
-
                 margin-top: 0;
-
                 display: flex;
-
                 flex-direction: row;
-
                 align-items: center;
-
                 justify-content: flex-start;
-
                 gap: 8px;
-
                 padding-bottom: 14px;
             }
 
-
             body.searched .search-section > div:first-child {
                 width: auto;
-
                 flex-shrink: 0;
             }
 
-
             body.searched h1 {
                 font-size: 1.25rem;
-
                 letter-spacing: 2px;
-
                 margin: 0;
             }
 
-
             body.searched .search-box {
                 flex: 1;
-
                 width: auto;
-
                 max-width: none;
-
-                height: 60px;
-
+                height: 52px;
                 margin-bottom: 0;
             }
 
-
             body.searched .search-input {
-                left: 10%;
-
-                top: 10px;
-
-                width: 80%;
-
                 font-size: 14px;
-
-                height: 38px;
-
-                padding:
-                    0
-                    28px;
             }
 
-
-            body.searched .mic-btn {
-                left: 5%;
-
-                top: 14px;
-
-                width: 30px;
-
-                height: 30px;
-
-                font-size: 0.9rem;
-            }
-
-
+            body.searched .mic-btn,
             body.searched .search-btn {
-                right: 5%;
-
-                top: 14px;
-
-                width: 30px;
-
-                height: 30px;
-
-                font-size: 0.9rem;
+                width: 34px;
+                height: 34px;
             }
-
         }
-
 
         /* ==========================================
            VERY SMALL PHONES
         ========================================== */
-
         @media (max-width: 380px) {
-
             body {
                 padding-left: 8px;
-
                 padding-right: 8px;
-
                 overflow-x: hidden;
             }
-
 
             body.searched {
                 overflow-y: auto;
             }
 
-
             .top-nav {
                 right: 8px;
             }
 
-
             .nav-btn,
             .account-btn {
-                padding:
-                    6px
-                    9px;
-
+                padding: 6px 9px;
                 font-size: 0.70rem;
             }
 
-
             h1 {
                 font-size: 2.4rem;
-
                 letter-spacing: 3px;
             }
 
-
             .subtitle {
                 font-size: 0.62rem;
-
                 letter-spacing: 1.2px;
             }
 
-
-            /* ======================================
-               VERY SMALL PHONE CLOUD
-            ====================================== */
-
             .search-box {
-                height: 150px;
+                height: 58px;
             }
-
 
             .search-input {
-                left: 8%;
-
-                width: 84%;
-
-                top: 54px;
-
-                height: 42px;
-
                 font-size: 14px;
-
-                padding:
-                    0
-                    36px;
             }
-
-
-            .mic-btn {
-                left: 5%;
-
-                top: 51px;
-
-                width: 44px;
-
-                height: 44px;
-
-                font-size: 1.25rem;
-            }
-
-
-            .search-btn {
-                right: 5%;
-
-                top: 51px;
-
-                width: 44px;
-
-                height: 44px;
-
-                font-size: 1.25rem;
-            }
-
 
             .video-container {
                 width: 115px;
-
                 height: 115px;
             }
-
 
             body.searched h1 {
                 font-size: 1.12rem;
             }
 
-
             body.searched .search-box {
-                height: 56px;
+                height: 50px;
             }
-
 
             body.searched .search-input {
-                left: 8%;
-
-                width: 84%;
-
-                top: 8px;
-
-                height: 36px;
-
                 font-size: 13px;
             }
-
-
-            body.searched .mic-btn {
-                left: 3%;
-
-                top: 13px;
-            }
-
-
-            body.searched .search-btn {
-                right: 3%;
-
-                top: 13px;
-            }
-
         }
-
     </style>
-
 </head>
 
-
 <body>
-
-
-    <!-- ==========================================
-         INTRO ANIMATION
-    ========================================== -->
-
+    <!-- INTRO ANIMATION -->
     <div id="intro-animation">
-
         <div class="anim-wrapper">
-
             <div class="piece piece-tl"></div>
-
             <div class="piece piece-tr"></div>
-
             <div class="piece piece-bl"></div>
-
             <div class="piece piece-br"></div>
-
-            <div class="anim-title">
-                MEYYEE
-            </div>
-
+            <div class="anim-title">MEYYEE</div>
         </div>
-
     </div>
 
-
-    <!-- ==========================================
-         TOP NAVIGATION
-    ========================================== -->
-
+    <!-- TOP NAVIGATION -->
     <div class="top-nav">
-
-        <button
-            class="account-btn"
-            id="accountButton"
-            onclick="openAccountModal()">
-
-            👤 Account
-
-        </button>
-
-
-        <button
-            class="nav-btn"
-            onclick="openWebsiteBuilder()">
-
-            🌐 Create Website
-
-        </button>
-
+        <button class="account-btn" id="accountButton" onclick="openAccountModal()">👤 Account</button>
+        <button class="nav-btn" onclick="openWebsiteBuilder()">🌐 Create Website</button>
     </div>
 
-
-    <!-- ==========================================
-         MAIN
-    ========================================== -->
-
-    <div
-        class="container"
-        id="mainContainer">
-
-
-        <!-- ======================================
-             SEARCH
-        ======================================= -->
-
-        <div
-            class="search-section"
-            id="searchSection">
-
-
+    <!-- MAIN -->
+    <div class="container" id="mainContainer">
+        <!-- SEARCH -->
+        <div class="search-section" id="searchSection">
             <div>
-
-                <h1>
-                    MEYYEE
-                </h1>
-
-
-                <div class="subtitle">
-
-                    Universal Truth Engine
-
-                </div>
-
+                <h1>MEYYEE</h1>
+                <div class="subtitle">Universal Truth Engine</div>
             </div>
 
-
-            <!-- ==================================
-                 MEYYEE CLOUD SEARCH BOX
-            =================================== -->
-
+            <!-- MEYYEE SEARCH BOX -->
             <div class="search-box">
+                <div class="search-inner">
+                    <button type="button" class="mic-btn" onclick="startVoiceSearch()" title="Voice Search" aria-label="Voice Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+                            <path d="M5 11a7 7 0 0 0 14 0"></path>
+                            <line x1="12" y1="18" x2="12" y2="22"></line>
+                        </svg>
+                    </button>
 
+                    <input
+                        type="text"
+                        id="userInput"
+                        class="search-input"
+                        name="meyyee-search"
+                        placeholder="Search truth"
+                        autocomplete="off"
+                        aria-label="Search truth"
+                    >
 
-                <!-- MEYYEE CLOUD -->
-
-                <img
-                    src="/meyyee-cloud.png"
-                    class="cloud-outline"
-                    alt=""
-                    aria-hidden="true"
-                >
-
-
-                <!-- VOICE -->
-
-                <button
-                    type="button"
-                    class="mic-btn"
-                    onclick="startVoiceSearch()"
-                    title="Voice Search">
-
-                    🎤
-
-                </button>
-
-
-                <!-- SEARCH INPUT -->
-
-                <input
-                    type="text"
-                    id="userInput"
-                    class="search-input"
-                    name="meyyee-search"
-                    placeholder="Search truth"
-                    autocomplete="off"
-                    aria-label="Search truth"
-                >
-
-
-                <!-- SEARCH -->
-
-                <button
-                    type="button"
-                    class="search-btn"
-                    onclick="handleSearch()"
-                    title="Search">
-
-                    🔎
-
-                </button>
-
-
+                    <button type="button" class="search-btn" onclick="handleSearch()" title="Search" aria-label="Search">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+                        </svg>
+                    </button>
+                </div>
             </div>
-
         </div>
 
-
-        <!-- ======================================
-             WELCOME
-        ====================================== -->
-
+        <!-- WELCOME -->
         <div id="welcomeSection">
-
-
             <div class="video-container">
-
-                <video
-                    autoplay
-                    muted
-                    loop
-                    playsinline>
-
-                    <source
-                        src="myvideo.mp4.mp4"
-                        type="video/mp4">
-
-                    Your browser does not support
-                    the video tag.
-
+                <video autoplay muted loop playsinline>
+                    <source src="myvideo.mp4.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
                 </video>
-
             </div>
-
-
-            <div class="welcome-text">
-
-                WELCOME
-
-            </div>
-
+            <div class="welcome-text">WELCOME</div>
         </div>
 
-
-        <!-- ======================================
-             RESULTS
-        ====================================== -->
-
+        <!-- RESULTS -->
         <div id="resultContainer"></div>
-
-
     </div>
 
-
-    <!-- ==========================================
-         WEBSITE BUILDER MODAL
-    ========================================== -->
-
-    <div
-        class="modal-overlay"
-        id="websiteModal">
-
-
+    <!-- WEBSITE BUILDER MODAL -->
+    <div class="modal-overlay" id="websiteModal">
         <div class="modal-content">
-
-
-            <h3>
-
-                🌐 Create Your Own Website
-
-                <br>
-
-                <small style="color:#64748b;">
-
-                    Meyyee Sites
-
-                </small>
-
-            </h3>
-
-
+            <h3>🌐 Create Your Own Website<br><small style="color:#64748b;">Meyyee Sites</small></h3>
             <div class="form-group">
-
-                <label>
-                    Website Title:
-                </label>
-
-                <input
-                    type="text"
-                    id="siteTitleInput"
-                    placeholder="e.g., My Personal Site">
-
+                <label>Website Title:</label>
+                <input type="text" id="siteTitleInput" placeholder="e.g., My Personal Site">
             </div>
-
-
             <div class="form-group">
-
-                <label>
-                    Website Content / Description:
-                </label>
-
-                <textarea
-                    id="siteContentInput"
-                    placeholder="Write details about your website here..."></textarea>
-
+                <label>Website Content / Description:</label>
+                <textarea id="siteContentInput" placeholder="Write details about your website here..."></textarea>
             </div>
-
-
             <div class="form-group">
-
-                <label>
-                    Theme Background Color:
-                </label>
-
+                <label>Theme Background Color:</label>
                 <select id="siteBgColor">
-
-                    <option value="#f8fafc">
-                        Light Minimal
-                    </option>
-
-                    <option value="#dbeafe">
-                        Ocean Blue
-                    </option>
-
-                    <option value="#fef3c7">
-                        Golden Palm
-                    </option>
-
-                    <option value="#f3e8ff">
-                        Royal Purple
-                    </option>
-
+                    <option value="#f8fafc">Light Minimal</option>
+                    <option value="#dbeafe">Ocean Blue</option>
+                    <option value="#fef3c7">Golden Palm</option>
+                    <option value="#f3e8ff">Royal Purple</option>
                 </select>
-
             </div>
-
-
             <div class="modal-actions">
-
-                <button
-                    class="btn-secondary"
-                    onclick="closeWebsiteBuilder()">
-
-                    Cancel
-
-                </button>
-
-
-                <button
-                    class="btn-primary"
-                    onclick="generateUserWebsite()">
-
-                    Create My Website
-
-                </button>
-
+                <button class="btn-secondary" onclick="closeWebsiteBuilder()">Cancel</button>
+                <button class="btn-primary" onclick="generateUserWebsite()">Create My Website</button>
             </div>
-
-
         </div>
-
     </div>
 
-
-    <!-- ==========================================
-         ACCOUNT MODAL
-    ========================================== -->
-
-    <div
-        class="modal-overlay"
-        id="accountModal">
-
-
+    <!-- ACCOUNT MODAL -->
+    <div class="modal-overlay" id="accountModal">
         <div class="modal-content">
-
-
-            <h3>
-                👤 Meyyee Account
-            </h3>
-
-
-            <p style="
-                color:#64748b;
-                font-size:0.9rem;
-                line-height:1.6;
-                margin-bottom:20px;
-            ">
-
-                Use your Meyyee account on your devices
-                or continue as a guest.
-
+            <h3>👤 Meyyee Account</h3>
+            <p style="color:#64748b;font-size:0.9rem;line-height:1.6;margin-bottom:20px;">
+                Use your Meyyee account on your devices or continue as a guest.
             </p>
-
-
-            <!-- LOGGED OUT -->
-
             <div id="loggedOutSection">
-
-
-                <!-- GOOGLE -->
-
-                <button
-                    class="account-option google-option"
-                    id="googleLoginButton"
-                    onclick="continueWithGoogle()">
-
-                    🌐 Continue with Google
-
-                </button>
-
-
-                <!-- GUEST -->
-
-                <button
-                    class="account-option guest-option"
-                    id="guestLoginButton"
-                    onclick="continueAsGuest()">
-
-                    👤 Continue as Guest
-
-                </button>
-
-
-                <div class="account-note">
-
-                    No email or password required.
-
-                </div>
-
-
+                <button class="account-option google-option" id="googleLoginButton" onclick="continueWithGoogle()">🌐 Continue with Google</button>
+                <button class="account-option guest-option" id="guestLoginButton" onclick="continueAsGuest()">👤 Continue as Guest</button>
+                <div class="account-note">No email or password required.</div>
                 <div class="modal-actions">
-
-                    <button
-                        class="btn-secondary"
-                        onclick="closeAccountModal()">
-
-                        Close
-
-                    </button>
-
+                    <button class="btn-secondary" onclick="closeAccountModal()">Close</button>
                 </div>
-
-
             </div>
-
-
-            <!-- LOGGED IN -->
-
-            <div
-                id="loggedInSection"
-                style="display:none;">
-
-
+            <div id="loggedInSection" style="display:none;">
                 <div class="user-info">
-
-                    <strong id="accountTypeDisplay">
-                        Account
-                    </strong>
-
-
-                    <br><br>
-
-
+                    <strong id="accountTypeDisplay">Account</strong><br><br>
                     <span id="userEmailDisplay"></span>
-
                 </div>
-
-
                 <div class="modal-actions">
-
-                    <button
-                        class="btn-secondary"
-                        onclick="closeAccountModal()">
-
-                        Close
-
-                    </button>
-
-
-                    <button
-                        class="btn-primary"
-                        onclick="logoutUser()">
-
-                        Logout
-
-                    </button>
-
+                    <button class="btn-secondary" onclick="closeAccountModal()">Close</button>
+                    <button class="btn-primary" onclick="logoutUser()">Logout</button>
                 </div>
-
-
             </div>
-
-
         </div>
-
     </div>
 
-
-    <!-- ==========================================
-         SUPABASE
-    ========================================== -->
-
-    <script
-        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-    </script>
-
-
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-
-
-        /* ==========================================
-           SUPABASE CONFIG
-        ========================================== */
-
-        const SUPABASE_URL =
-            "https://tukrsibwlwsmhlggqhxo.supabase.co";
-
-
-        const SUPABASE_PUBLISHABLE_KEY =
-            "sb_publishable_XVVpGFYayIZPn9OET1ioVw_SQPKgt27";
-
-
-        const supabaseClient =
-            window.supabase.createClient(
-                SUPABASE_URL,
-                SUPABASE_PUBLISHABLE_KEY
-            );
-
-
+        const SUPABASE_URL = "https://tukrsibwlwsmhlggqhxo.supabase.co";
+        const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XVVpGFYayIZPn9OET1ioVw_SQPKgt27";
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
         let currentUser = null;
 
-
-        /* ==========================================
-           PAGE LOAD
-        ========================================== */
-
-        window.addEventListener(
-            "load",
-            async function() {
-
-                setTimeout(function() {
-
-                    const intro =
-                        document.getElementById(
-                            "intro-animation"
-                        );
-
-
-                    if (intro) {
-
-                        intro.classList.add(
-                            "animate"
-                        );
-
-                    }
-
-                }, 200);
-
-
-                setTimeout(function() {
-
-                    closeIntro();
-
-                }, 3500);
-
-
-                await checkUser();
-
-            }
-        );
-
-
-        /* ==========================================
-           INTRO
-        ========================================== */
-
-        function closeIntro() {
-
-            const intro =
-                document.getElementById(
-                    "intro-animation"
-                );
-
-
-            if (!intro) {
-                return;
-            }
-
-
-            intro.style.opacity = "0";
-
+        window.addEventListener("load", async function() {
+            setTimeout(function() {
+                const intro = document.getElementById("intro-animation");
+                if (intro) intro.classList.add("animate");
+            }, 200);
 
             setTimeout(function() {
+                closeIntro();
+            }, 3500);
 
+            await checkUser();
+        });
+
+        function closeIntro() {
+            const intro = document.getElementById("intro-animation");
+            if (!intro) return;
+            intro.style.opacity = "0";
+            setTimeout(function() {
                 intro.style.display = "none";
-
             }, 500);
-
         }
-
-
-        /* ==========================================
-           CHECK USER
-        ========================================== */
 
         async function checkUser() {
-
             try {
-
-                const {
-                    data,
-                    error
-                } =
-                    await supabaseClient.auth.getUser();
-
-
-                if (error) {
-
-                    currentUser = null;
-
-                } else {
-
-                    currentUser =
-                        data.user || null;
-
-                }
-
-
+                const { data, error } = await supabaseClient.auth.getUser();
+                currentUser = error ? null : (data.user || null);
                 updateAccountUI();
-
-
             } catch (error) {
-
-                console.error(
-                    "User check error:",
-                    error
-                );
-
+                console.error("User check error:", error);
             }
-
         }
 
-
-        /* ==========================================
-           AUTH STATE
-        ========================================== */
-
-        supabaseClient.auth.onAuthStateChange(
-            function(event, session) {
-
-                currentUser =
-                    session?.user || null;
-
-                updateAccountUI();
-
-            }
-        );
-
-
-        /* ==========================================
-           ACCOUNT UI
-        ========================================== */
+        supabaseClient.auth.onAuthStateChange(function(event, session) {
+            currentUser = session?.user || null;
+            updateAccountUI();
+        });
 
         function updateAccountUI() {
-
-            const loggedOut =
-                document.getElementById(
-                    "loggedOutSection"
-                );
-
-
-            const loggedIn =
-                document.getElementById(
-                    "loggedInSection"
-                );
-
-
-            const emailDisplay =
-                document.getElementById(
-                    "userEmailDisplay"
-                );
-
-
-            const accountType =
-                document.getElementById(
-                    "accountTypeDisplay"
-                );
-
+            const loggedOut = document.getElementById("loggedOutSection");
+            const loggedIn = document.getElementById("loggedInSection");
+            const emailDisplay = document.getElementById("userEmailDisplay");
+            const accountType = document.getElementById("accountTypeDisplay");
 
             if (!currentUser) {
-
-                if (loggedOut) {
-
-                    loggedOut.style.display =
-                        "block";
-
-                }
-
-
-                if (loggedIn) {
-
-                    loggedIn.style.display =
-                        "none";
-
-                }
-
-
+                if (loggedOut) loggedOut.style.display = "block";
+                if (loggedIn) loggedIn.style.display = "none";
                 return;
-
             }
 
+            if (loggedOut) loggedOut.style.display = "none";
+            if (loggedIn) loggedIn.style.display = "block";
 
-            if (loggedOut) {
-
-                loggedOut.style.display =
-                    "none";
-
-            }
-
-
-            if (loggedIn) {
-
-                loggedIn.style.display =
-                    "block";
-
-            }
-
-
-            const isGuest =
-                currentUser.is_anonymous === true ||
-                currentUser.app_metadata?.provider ===
-                    "anonymous";
-
-
+            const isGuest = currentUser.is_anonymous === true || currentUser.app_metadata?.provider === "anonymous";
             if (isGuest) {
-
-                accountType.textContent =
-                    "👤 Guest Account";
-
-
-                emailDisplay.textContent =
-                    "You are using Meyyee as a guest.";
-
+                accountType.textContent = "👤 Guest Account";
+                emailDisplay.textContent = "You are using Meyyee as a guest.";
             } else {
-
-                accountType.textContent =
-                    "🌐 Google Account";
-
-
-                emailDisplay.textContent =
-                    currentUser.email || "";
-
+                accountType.textContent = "🌐 Google Account";
+                emailDisplay.textContent = currentUser.email || "";
             }
-
         }
-
-
-        /* ==========================================
-           OPEN ACCOUNT
-        ========================================== */
 
         function openAccountModal() {
-
             updateAccountUI();
-
-
-            document.getElementById(
-                "accountModal"
-            ).style.display = "flex";
-
+            document.getElementById("accountModal").style.display = "flex";
         }
-
-
-        /* ==========================================
-           CLOSE ACCOUNT
-        ========================================== */
 
         function closeAccountModal() {
-
-            document.getElementById(
-                "accountModal"
-            ).style.display = "none";
-
+            document.getElementById("accountModal").style.display = "none";
         }
-
-
-        /* ==========================================
-           GOOGLE LOGIN
-        ========================================== */
 
         async function continueWithGoogle() {
-
             try {
-
                 if (currentUser) {
-
-                    const isGuest =
-                        currentUser.is_anonymous === true ||
-                        currentUser.app_metadata?.provider ===
-                            "anonymous";
-
-
+                    const isGuest = currentUser.is_anonymous === true || currentUser.app_metadata?.provider === "anonymous";
                     if (isGuest) {
-
-                        const {
-                            error
-                        } =
-                            await supabaseClient.auth
-                                .linkIdentity({
-
-                                    provider: "google",
-
-                                    options: {
-
-                                        redirectTo:
-                                            window.location.origin
-
-                                    }
-
-                                });
-
-
-                        if (!error) {
-
-                            return;
-
-                        }
-
-
-                        console.error(
-                            "Guest linking failed:",
-                            error
-                        );
-
-                    }
-
-                }
-
-
-                const {
-                    error
-                } =
-                    await supabaseClient.auth
-                        .signInWithOAuth({
-
+                        const { error } = await supabaseClient.auth.linkIdentity({
                             provider: "google",
-
-                            options: {
-
-                                redirectTo:
-                                    window.location.origin
-
-                            }
-
+                            options: { redirectTo: window.location.origin }
                         });
-
-
-                if (error) {
-
-                    throw error;
-
+                        if (!error) return;
+                        console.error("Guest linking failed:", error);
+                    }
                 }
-
-
+                const { error } = await supabaseClient.auth.signInWithOAuth({
+                    provider: "google",
+                    options: { redirectTo: window.location.origin }
+                });
+                if (error) throw error;
             } catch (error) {
-
                 console.error(error);
-
-
-                alert(
-                    "Google login could not be started. Please try again."
-                );
-
+                alert("Google login could not be started. Please try again.");
             }
-
         }
-
-
-        /* ==========================================
-           GUEST ACCOUNT
-        ========================================== */
 
         async function continueAsGuest() {
-
             try {
-
                 if (currentUser) {
-
-                    const isGuest =
-                        currentUser.is_anonymous === true ||
-                        currentUser.app_metadata?.provider ===
-                            "anonymous";
-
-
+                    const isGuest = currentUser.is_anonymous === true || currentUser.app_metadata?.provider === "anonymous";
                     if (isGuest) {
-
                         closeAccountModal();
-
                         return;
-
                     }
-
                 }
-
-
-                const {
-                    data,
-                    error
-                } =
-                    await supabaseClient.auth
-                        .signInAnonymously();
-
-
-                if (error) {
-
-                    throw error;
-
-                }
-
-
-                currentUser =
-                    data.user;
-
-
+                const { data, error } = await supabaseClient.auth.signInAnonymously();
+                if (error) throw error;
+                currentUser = data.user;
                 updateAccountUI();
-
-
                 closeAccountModal();
-
-
             } catch (error) {
-
-                console.error(
-                    "Guest account error:",
-                    error
-                );
-
-
-                alert(
-                    "Guest account could not be created. Please make sure Anonymous Sign-ins are enabled in Supabase."
-                );
-
+                console.error("Guest account error:", error);
+                alert("Guest account could not be created. Please make sure Anonymous Sign-ins are enabled in Supabase.");
             }
-
         }
-
-
-        /* ==========================================
-           LOGOUT
-        ========================================== */
 
         async function logoutUser() {
-
             try {
-
-                const {
-                    error
-                } =
-                    await supabaseClient.auth
-                        .signOut();
-
-
-                if (error) {
-
-                    throw error;
-
-                }
-
-
+                const { error } = await supabaseClient.auth.signOut();
+                if (error) throw error;
                 currentUser = null;
-
-
                 updateAccountUI();
-
-
                 closeAccountModal();
-
-
             } catch (error) {
-
                 console.error(error);
-
-
-                alert(
-                    "Logout failed. Please try again."
-                );
-
+                alert("Logout failed. Please try again.");
             }
-
         }
-
-
-        /* ==========================================
-           WEBSITE BUILDER
-        ========================================== */
 
         function openWebsiteBuilder() {
-
             if (!currentUser) {
-
                 openAccountModal();
-
                 return;
-
             }
-
-
-            document.getElementById(
-                "websiteModal"
-            ).style.display = "flex";
-
+            document.getElementById("websiteModal").style.display = "flex";
         }
-
 
         function closeWebsiteBuilder() {
-
-            document.getElementById(
-                "websiteModal"
-            ).style.display = "none";
-
+            document.getElementById("websiteModal").style.display = "none";
         }
-
-
-        /* ==========================================
-           ESCAPE HTML
-        ========================================== */
 
         function escapeHTML(text) {
-
-            const div =
-                document.createElement("div");
-
-
+            const div = document.createElement("div");
             div.textContent = text;
-
-
             return div.innerHTML;
-
         }
-
-
-        /* ==========================================
-           CREATE WEBSITE
-        ========================================== */
 
         function generateUserWebsite() {
-
             if (!currentUser) {
-
                 closeWebsiteBuilder();
-
                 openAccountModal();
-
                 return;
-
             }
 
+            const title = document.getElementById("siteTitleInput").value.trim();
+            const content = document.getElementById("siteContentInput").value.trim();
+            const bgColor = document.getElementById("siteBgColor").value;
+            const resultContainer = document.getElementById("resultContainer");
 
-            const title =
-                document.getElementById(
-                    "siteTitleInput"
-                ).value.trim();
-
-
-            const content =
-                document.getElementById(
-                    "siteContentInput"
-                ).value.trim();
-
-
-            const bgColor =
-                document.getElementById(
-                    "siteBgColor"
-                ).value;
-
-
-            const resultContainer =
-                document.getElementById(
-                    "resultContainer"
-                );
-
-
-            if (
-                title === "" ||
-                content === ""
-            ) {
-
-                alert(
-                    "Please fill in both the title and content!"
-                );
-
+            if (title === "" || content === "") {
+                alert("Please fill in both the title and content!");
                 return;
-
             }
 
+            const safeTitle = escapeHTML(title);
+            const safeContent = escapeHTML(content).replace(/\n/g, "<br>");
 
-            const safeTitle =
-                escapeHTML(title);
-
-
-            const safeContent =
-                escapeHTML(content)
-                    .replace(/\n/g, "<br>");
-
-
-            document.body.classList.add(
-                "searched"
-            );
-
-
-            document.getElementById(
-                "welcomeSection"
-            ).style.display = "none";
-
-
+            document.body.classList.add("searched");
+            document.getElementById("welcomeSection").style.display = "none";
             closeWebsiteBuilder();
 
-
             resultContainer.innerHTML = `
-
-                <div style="
-                    background:#e0f2fe;
-                    padding:12px;
-                    border-radius:8px;
-                    color:#0369a1;
-                    font-weight:bold;
-                    text-align:center;
-                    margin-bottom:10px;
-                ">
-
-                    🎉 Your new website has been
-                    created successfully!
-
-                    <br>
-
-                    <small>
-                        Meyyee Sites Live
-                    </small>
-
+                <div style="background:#e0f2fe;padding:12px;border-radius:8px;color:#0369a1;font-weight:bold;text-align:center;margin-bottom:10px;">
+                    🎉 Your new website has been created successfully!<br><small>Meyyee Sites Live</small>
                 </div>
-
-
-                <div
-                    class="user-website-card"
-                    style="
-                        background-color:${bgColor};
-                        border:2px solid #cbd5e1;
-                    "
-                >
-
-                    <h2>
-                        ${safeTitle}
-                    </h2>
-
-
-                    <hr style="
-                        margin:15px 0;
-                        border:0;
-                        border-top:
-                        1px solid rgba(0,0,0,0.1);
-                    ">
-
-
-                    <p>
-                        ${safeContent}
-                    </p>
-
-
-                    <div style="
-                        margin-top:20px;
-                        font-size:0.85rem;
-                        color:#64748b;
-                    ">
-
-                        Published via
-
-                        <strong>
-                            Meyyee Universal Truth Engine
-                        </strong>
-
+                <div class="user-website-card" style="background-color:${bgColor};border:2px solid #cbd5e1;">
+                    <h2>${safeTitle}</h2>
+                    <hr style="margin:15px 0;border:0;border-top:1px solid rgba(0,0,0,0.1);">
+                    <p>${safeContent}</p>
+                    <div style="margin-top:20px;font-size:0.85rem;color:#64748b;">
+                        Published via <strong>Meyyee Universal Truth Engine</strong>
                     </div>
-
                 </div>
-
             `;
-
         }
-
-
-        /* ==========================================
-           VOICE SEARCH
-        ========================================== */
 
         function startVoiceSearch() {
-
-            const SpeechRecognition =
-                window.SpeechRecognition ||
-                window.webkitSpeechRecognition;
-
-
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRecognition) {
-
-                alert(
-                    "Your browser does not support voice search. Please use Chrome or Edge!"
-                );
-
+                alert("Your browser does not support voice search. Please use Chrome or Edge!");
                 return;
-
             }
 
-
-            const recognition =
-                new SpeechRecognition();
-
-
+            const recognition = new SpeechRecognition();
             recognition.lang = "en-IN";
-
-
             recognition.interimResults = false;
-
-
             recognition.maxAlternatives = 1;
 
+            recognition.onstart = function() {
+                document.getElementById("userInput").placeholder = "Listening... Speak now 🎙️";
+            };
 
-            recognition.onstart =
-                function() {
+            recognition.onresult = function(event) {
+                const spokenText = event.results[0][0].transcript;
+                document.getElementById("userInput").value = spokenText;
+                document.getElementById("userInput").placeholder = "Search truth";
+                handleSearch();
+            };
 
-                    document.getElementById(
-                        "userInput"
-                    ).placeholder =
-                        "Listening... Speak now 🎙️";
-
-                };
-
-
-            recognition.onresult =
-                function(event) {
-
-                    const spokenText =
-                        event.results[0][0]
-                            .transcript;
-
-
-                    document.getElementById(
-                        "userInput"
-                    ).value =
-                        spokenText;
-
-
-                    document.getElementById(
-                        "userInput"
-                    ).placeholder =
-                        "Search truth";
-
-
-                    handleSearch();
-
-                };
-
-
-            recognition.onerror =
-                function() {
-
-                    document.getElementById(
-                        "userInput"
-                    ).placeholder =
-                        "Search truth";
-
-
-                    alert(
-                        "Could not hear voice, please try again."
-                    );
-
-                };
-
+            recognition.onerror = function() {
+                document.getElementById("userInput").placeholder = "Search truth";
+                alert("Could not hear voice, please try again.");
+            };
 
             recognition.start();
-
         }
-
-
-        /* ==========================================
-           SEARCH ENGINE
-        ========================================== */
 
         function handleSearch() {
+            const query = document.getElementById("userInput").value.trim().toLowerCase();
+            const resultContainer = document.getElementById("resultContainer");
 
-            const query =
-                document.getElementById(
-                    "userInput"
-                ).value
-                .trim()
-                .toLowerCase();
-
-
-            const resultContainer =
-                document.getElementById(
-                    "resultContainer"
-                );
-
-
-            document.body.classList.add(
-                "searched"
-            );
-
-
-            const welcomeSec =
-                document.getElementById(
-                    "welcomeSection"
-                );
-
-
-            if (welcomeSec) {
-
-                welcomeSec.style.display =
-                    "none";
-
-            }
-
-
-            /* ======================================
-               EMPTY SEARCH
-            ====================================== */
+            document.body.classList.add("searched");
+            const welcomeSec = document.getElementById("welcomeSection");
+            if (welcomeSec) welcomeSec.style.display = "none";
 
             if (query === "") {
-
                 resultContainer.innerHTML = `
-
-                    <div
-                        class="result-box"
-                        style="
-                            text-align:center;
-                            background:#fff;
-                            border:1px solid #cbd5e1;
-                        "
-                    >
-
-                        <strong>
-                            Meyyee Engine:
-                        </strong>
-
-                        Please enter a search query.
-
+                    <div class="result-box" style="text-align:center;background:#fff;border:1px solid #cbd5e1;">
+                        <strong>Meyyee Engine:</strong> Please enter a search query.
                     </div>
-
                 `;
-
                 return;
-
             }
 
-
-            /* ======================================
-               THIRUKKURAL
-            ====================================== */
-            /* ======================================
-               KURAL 1
-            ====================================== */
-
-            else if (query === "1") {
-
+            if (query === "1") {
                 resultContainer.innerHTML = `
-
                     <div class="result-box">
-
-                        <div class="board-title">
-
-                            📜 குறள் எண்:
-                            1 - கடவுள் வாழ்த்து
-
-                        </div>
-
-
-                        <div class="kural-lines">
-
-                            அகர முதல எழுத்தெல்லாம் ஆதி<br>
-                            பகவன் முதற்றே உலகு.
-
-                        </div>
-
-
+                        <div class="board-title">📜 குறள் எண்: 1 - கடவுள் வாழ்த்து</div>
+                        <div class="kural-lines">அகர முதல எழுத்தெல்லாம் ஆதி<br>பகவன் முதற்றே உலகு.</div>
                         <div class="meaning-box">
-
-                            <strong>
-                                தெளிவுரை:
-                            </strong>
-
-                            அகரத்தை முதன்மையாக கொண்டுள்ள
-                            எழுத்துமுறை அனைத்திற்கும்
-                            சிவனின் சித்திரை எழுத்தே
-                            முதன்மை ஆனது.
-
+                            <strong>தெளிவுரை:</strong> அகரத்தை முதன்மையாக கொண்டுள்ள எழுத்துமுறை அனைத்திற்கும் சிவனின் சித்திரை எழுத்தே முதன்மை ஆனது.
                         </div>
-
                     </div>
-
                 `;
-
-            }
-
-
-            /* ======================================
-               KURAL 2
-            ====================================== */
-
-            else if (query === "2") {
-
+            } else if (query === "2") {
                 resultContainer.innerHTML = `
-
                     <div class="result-box">
-
-                        <div class="board-title">
-
-                            📜 குறள் எண்: 2
-
-                        </div>
-
-
-                        <div class="kural-lines">
-
-                            கற்றதனால் ஆய பயனென்கொல் வாலறிவன்<br>
-                            நற்றாள் தொழாஅர் எனின்.
-
-                        </div>
-
-
+                        <div class="board-title">📜 குறள் எண்: 2</div>
+                        <div class="kural-lines">கற்றதனால் ஆய பயனென்கொல் வாலறிவன்<br>நற்றாள் தொழாஅர் எனின்.</div>
                         <div class="meaning-box">
-
-                            <strong>
-                                தெளிவுரை:
-                            </strong>
-
-                            முருகனின் நல்ல பாதங்களை
-                            தொழாதவர் படித்ததனால்
-                            உண்டாகிய பயன்தான் என்னச் சொல்.
-                            இங்கு வாலறிவன் என்பது
-                            முருகனை குறிக்கும்.
-
+                            <strong>தெளிவுரை:</strong> முருகனின் நல்ல பாதங்களை தொழாதவர் படித்ததனால் உண்டாகிய பயன்தான் என்னச் சொல். இங்கு வாலறிவன் என்பது முருகனை குறிக்கும்.
                         </div>
-
                     </div>
-
                 `;
-
-            }
-
-
-            /* ======================================
-               KURAL 3
-            ====================================== */
-
-            else if (query === "3") {
-
+            } else if (query === "3") {
                 resultContainer.innerHTML = `
-
                     <div class="result-box">
-
-                        <div class="board-title">
-
-                            📜 குறள் எண்: 3
-
-                        </div>
-
-
-                        <div class="kural-lines">
-
-                            மலர்மிசை ஏகினான் மானடி சேர்ந்தார்<br>
-                            நிலமிசை நீடுவாழ் வார்.
-
-                        </div>
-
-
+                        <div class="board-title">📜 குறள் எண்: 3</div>
+                        <div class="kural-lines">மலர்மிசை ஏகினான் மானடி சேர்ந்தார்<br>நிலமிசை நீடுவாழ் வார்.</div>
                         <div class="meaning-box">
-
-                            <strong>
-                                தெளிவுரை:
-                            </strong>
-
-                            பிரம்மனாகிய முருகனின் அடிகளை
-                            சேர்ந்தவர் தான் இந்த நிலத்தின் மீது
-                            நீண்ட காலம் வாழ்வார்.
-                            இங்கு மலர்மிசை ஏகினான் என்பது
-                            தாமரை மலர் மீது வீற்றிருக்கும்
-                            பிரம்மாவை குறிக்கும் பிரம்மா
-                            என்றால் முருகனை குறிக்கும்.
-
+                            <strong>தெளிவுரை:</strong> பிரம்மனாகிய முருகனின் அடிகளை சேர்ந்தவர் தான் இந்த நிலத்தின் மீது நீண்ட காலம் வாழ்வார். இங்கு மலர்மிசை ஏகினான் என்பது தாமரை மலர் மீது வீற்றிருக்கும் பிரம்மாவை குறிக்கும் பிரம்மா என்றால் முருகனை குறிக்கும்.
                         </div>
-
                     </div>
-
                 `;
-
-            }
-
-
-            /* ======================================
-               OTHER SEARCH
-            ====================================== */
-
-            else {
-
-                const safeQuery =
-                    escapeHTML(query);
-
-
+            } else {
+                const safeQuery = escapeHTML(query);
                 resultContainer.innerHTML = `
-
-                    <div
-                        class="result-box"
-                        style="
-                            text-align:center;
-                            background:#fff;
-                            border:1px solid #cbd5e1;
-                        "
-                    >
-
-                        <strong>
-                            Search Result:
-                        </strong>
-
-                        "${safeQuery}"
-
-                        <br><br>
-
-                        <strong>
-                            Meyyee Engine:
-                        </strong>
-
-                        Searching for your
-                        Universal Truth...
-
+                    <div class="result-box" style="text-align:center;background:#fff;border:1px solid #cbd5e1;">
+                        <strong>Search Result:</strong> "${safeQuery}"<br><br>
+                        <strong>Meyyee Engine:</strong> Searching for your Universal Truth...
                     </div>
-
                 `;
-
             }
-
         }
 
+        document.getElementById("userInput").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                handleSearch();
+            }
+        });
 
-        /* ==========================================
-           ENTER = SEARCH
-        ========================================== */
+        document.getElementById("websiteModal").addEventListener("click", function(event) {
+            if (event.target === this) closeWebsiteBuilder();
+        });
 
-        document
-            .getElementById("userInput")
-            .addEventListener(
-                "keydown",
-                function(event) {
-
-                    if (event.key === "Enter") {
-
-                        event.preventDefault();
-
-                        handleSearch();
-
-                    }
-
-                }
-            );
-
-
-        /* ==========================================
-           OUTSIDE CLICK - WEBSITE MODAL
-        ========================================== */
-
-        document
-            .getElementById("websiteModal")
-            .addEventListener(
-                "click",
-                function(event) {
-
-                    if (
-                        event.target === this
-                    ) {
-
-                        closeWebsiteBuilder();
-
-                    }
-
-                }
-            );
-
-
-        /* ==========================================
-           OUTSIDE CLICK - ACCOUNT MODAL
-        ========================================== */
-
-        document
-            .getElementById("accountModal")
-            .addEventListener(
-                "click",
-                function(event) {
-
-                    if (
-                        event.target === this
-                    ) {
-
-                        closeAccountModal();
-
-                    }
-
-                }
-            );
-
+        document.getElementById("accountModal").addEventListener("click", function(event) {
+            if (event.target === this) closeAccountModal();
+        });
     </script>
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
-    });
-  }
-</script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/sw.js").catch(() => {});
+            });
+        }
+    </script>
 </body>
 </html>
