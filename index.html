@@ -177,13 +177,13 @@
         }
 
         /* ==========================================
-           MEYYEE SCALLOPED CLOUD SEARCH BAR
+           MEYYEE TALL SCALLOPED CLOUD SEARCH BAR
         ========================================== */
         .search-box {
             position: relative;
             width: 94%;
             max-width: 560px;
-            height: 82px;
+            height: 124px;
             margin: 0 auto 18px;
             display: flex;
             align-items: center;
@@ -204,21 +204,21 @@
         .cloud-wave-path {
             fill: #ffffff;
             stroke: url(#meyyeeRainbowGrad);
-            stroke-width: 3.2;
+            stroke-width: 3.4;
             stroke-linejoin: round;
-            filter: drop-shadow(0 6px 16px rgba(15, 23, 42, 0.08));
+            filter: drop-shadow(0 8px 20px rgba(15, 23, 42, 0.08));
         }
 
         .search-inner {
             position: relative;
             z-index: 2;
             width: 88%;
-            height: 52px;
+            height: 62px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 0 8px;
+            padding: 0 10px;
         }
 
         .search-input {
@@ -228,7 +228,7 @@
             outline: none;
             background: transparent;
             text-align: center;
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             color: #1e293b;
             min-width: 0;
         }
@@ -244,8 +244,8 @@
             border: none;
             outline: none;
             cursor: pointer;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             flex-shrink: 0;
             display: inline-flex;
             align-items: center;
@@ -265,13 +265,13 @@
             flex: 1;
             width: auto;
             max-width: 480px;
-            height: 64px;
+            height: 84px;
             margin: 0;
         }
 
         body.searched .search-inner {
             width: 90%;
-            height: 44px;
+            height: 48px;
         }
 
         body.searched .search-input {
@@ -688,13 +688,13 @@
             .search-box {
                 width: 96%;
                 max-width: 460px;
-                height: 74px;
+                height: 108px;
                 margin-bottom: 20px;
             }
 
             .search-inner {
                 width: 90%;
-                height: 48px;
+                height: 54px;
             }
 
             .search-input {
@@ -800,13 +800,13 @@
                 flex: 1;
                 width: auto;
                 max-width: none;
-                height: 58px;
+                height: 76px;
                 margin-bottom: 0;
             }
 
             body.searched .search-inner {
                 width: 92%;
-                height: 40px;
+                height: 44px;
             }
 
             body.searched .search-input {
@@ -855,7 +855,7 @@
             }
 
             .search-box {
-                height: 68px;
+                height: 98px;
             }
 
             .search-input {
@@ -872,7 +872,7 @@
             }
 
             body.searched .search-box {
-                height: 54px;
+                height: 70px;
             }
 
             body.searched .search-input {
@@ -911,7 +911,7 @@
 
             <!-- MEYYEE SCALLOPED CLOUD SEARCH BOX -->
             <div class="search-box">
-                <svg class="cloud-border-svg" viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true">
+                <svg class="cloud-border-svg" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
                         <linearGradient id="meyyeeRainbowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                             <stop offset="0%" stop-color="#e11d48">
@@ -933,19 +933,19 @@
                     </defs>
 
                     <path class="cloud-wave-path" d="
-                        M 48 48
-                        C 48 24, 92 14, 128 28
-                        C 155 39, 178 39, 205 26
-                        C 242 8, 308 8, 345 26
-                        C 372 39, 395 39, 422 28
-                        C 458 14, 502 18, 526 32
-                        C 545 24, 578 30, 582 48
-                        C 586 66, 558 76, 536 70
-                        C 508 84, 462 86, 426 70
-                        C 398 58, 372 58, 344 72
-                        C 306 90, 244 90, 206 72
-                        C 178 58, 152 58, 124 70
-                        C 88 84, 48 72, 48 48 Z
+                        M 42 75
+                        C 42 28, 96 10, 138 34
+                        C 168 51, 192 50, 222 28
+                        C 265 -2, 335 -2, 378 28
+                        C 408 50, 432 51, 462 34
+                        C 504 10, 542 22, 560 46
+                        C 582 40, 594 56, 590 75
+                        C 594 94, 582 110, 560 104
+                        C 542 128, 504 140, 462 116
+                        C 432 99, 408 100, 378 122
+                        C 335 152, 265 152, 222 122
+                        C 192 100, 168 99, 138 116
+                        C 96 140, 42 122, 42 75 Z
                     " />
                 </svg>
 
